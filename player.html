@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Play MultiDNS</title>
+  <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .video-js {
+      width: 90%;
+      height: 90%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <video id="player" class="video-js vjs-big-play-centered" controls autoplay preload="auto"></video>
+
+  <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
+  <script>
+    // Pega o link do canal pela URL (ex: ?canal=https://link.m3u8)
+    const urlParams = new URLSearchParams(window.location.search);
+    const stream = urlParams.get('canal') || "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"; // canal padrão
+
+    // Inicia o player
+    var player = videojs('player');
+    player.src({ src: stream, type: "application/x-mpegURL" });
+  </script>
+</body>
+</html>
